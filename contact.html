@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Madden Bets | Sportsbook</title>
+    <script src="js/auth.js"></script>
+    <script src="js/ticker.js"></script>
+    <style>
+        /* --- CORE AERO STYLES --- */
+        :root { --glass-border: 1px solid rgba(255, 255, 255, 0.6); --aero-blue: #0078d7; }
+        body { margin: 0; background: url('https://i.redd.it/over-50-frutiger-aero-wallpapers-2008ify-your-pc-v0-ja2v6kc2nz9b1.jpg?width=1920&format=pjpg&auto=webp&s=09407129bb0b6df40651cc3b79d7fea29c60c869') no-repeat center center fixed; background-size: cover; font-family: 'Verdana', sans-serif; font-size: 11px; color: #333; }
+        #wrapper { width: 960px; margin: 20px auto; background: rgba(255, 255, 255, 0.9); border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); overflow: hidden; min-height: 600px; }
+        header { height: 120px; background: linear-gradient(to bottom, #f0f9ff 0%, #cbebff 47%, #a1dbff 100%); position: relative; border-bottom: 1px solid #8bb0cc; }
+        .logo-area { position: absolute; top: 20px; left: 20px; }
+        h1 { margin: 0; font-family: 'Trebuchet MS', sans-serif; font-size: 32px; color: #0055aa; text-shadow: 2px 2px 2px rgba(255,255,255,0.8); }
+        #nav-bar { position: absolute; bottom: 0; right: 20px; display: flex; gap: 5px; }
+        .nav-tab { display: block; padding: 8px 25px; background: linear-gradient(to bottom, #fff 0%, #e6e6e6 100%); border-radius: 8px 8px 0 0; border: 1px solid #aaa; border-bottom: none; text-decoration: none; color: #555; font-weight: bold; }
+        .nav-tab:hover { background: linear-gradient(to bottom, #d4f4ff 0%, #a3e4ff 100%); color: #0055aa; }
+        .nav-tab.active { background: #fff; padding-bottom: 9px; color: #000; margin-bottom: -1px; z-index: 10; }
+        .content-pad { padding: 20px; }
+        
+        .odds-board { width: 100%; border-spacing: 0; border: 1px solid #ccc; margin-bottom: 20px; }
+        .odds-board th { background: linear-gradient(to bottom, #f0f0f0 0%, #d0d0d0 100%); padding: 8px; border-bottom: 1px solid #999; border-right: 1px solid #ccc; text-align: left; font-size: 10px; color: #333; }
+        .odds-board td { padding: 8px; border-bottom: 1px solid #eee; border-right: 1px solid #eee; background: #fff; vertical-align: middle; }
+        .odds-board tr:hover td { background: #ffffcc; }
+        .spread-box { border: 1px solid #ccc; background: #f9f9f9; padding: 2px 5px; border-radius: 3px; display: inline-block; width: 40px; text-align: center; }
+        .category-header { background: #0055aa; color: white; padding: 5px 10px; font-weight: bold; border-radius: 3px; margin-top: 20px; margin-bottom: 10px; display: flex; justify-content: space-between; }
+
+        .history-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+        .history-table th { background: #eee; border: 1px solid #ccc; padding: 5px; text-align: left; }
+        .history-table td { border: 1px solid #ddd; padding: 4px; background: #fff; }
+        .win-row { color: green; background: #eaffea !important; }
+        .loss-row { color: red; background: #ffeaea !important; }
+
+        #modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 2000; backdrop-filter: blur(2px); }
+        #ticket-window { width: 400px; margin: 100px auto; background: #ece9d8; border: 1px solid #0055ea; border-radius: 8px 8px 0 0; box-shadow: 0 10px 30px rgba(0,0,0,0.5); font-family: 'Tahoma', sans-serif; }
+        .window-title { background: linear-gradient(to bottom, #0058ee 0%, #0073e6 3%, #0058ee 4%, #002080 100%); padding: 8px 10px; color: white; font-weight: bold; display: flex; justify-content: space-between; align-items: center; border-radius: 6px 6px 0 0; text-shadow: 1px 1px 0px #000; }
+        .close-btn { background: #d5402b; border: 1px solid #fff; color: white; width: 16px; height: 16px; line-height: 14px; text-align: center; font-size: 12px; border-radius: 3px; cursor: pointer; }
+        .ticket-body { padding: 15px; border: 1px solid #fff; border-top: none; }
+        .paper-slip { background: #fff; border: 1px solid #ccc; padding: 10px; font-family: 'Courier New', monospace; font-size: 12px; box-shadow: inset 0 2px 5px rgba(0,0,0,0.05); margin-bottom: 15px; max-height: 200px; overflow-y: auto; }
+        .bet-line { border-bottom: 1px dashed #ccc; padding: 5px 0; }
+        .action-area { display: flex; justify-content: space-between; align-items: center; background: #e3e3e3; padding: 10px; border-top: 1px solid #999; }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <div class="logo-area">
+                <h1>Madden Bets</h1>
+                <span style="color: #6688aa; font-style: italic;">Super Bowl XXXVI Special Edition</span>
+            </div>
+            <div id="nav-bar">
+                <a href="index.html" class="nav-tab">Home</a>
+                <a href="bets.html" class="nav-tab active">Bets</a>
+                <a href="news.html" class="nav-tab">News</a>
+                <a href="leaderboard.html" class="nav-tab">Rankings</a>
+                <a href="about.html" class="nav-tab">About</a>
+                <a href="contact.html" class="nav-tab">Contact</a>
+            </div>
+        </header>
+
+        <div class="content-pad">
+            
+            <div class="category-header">
+                <span>🏈 NFL CHAMPIONSHIP LINES</span>
+                <span>Updated: Feb 02, 2002</span>
+            </div>
+
+            <table class="odds-board">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Team</th>
+                        <th>Spread</th>
+                        <th>Moneyline</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2">6:30 PM</td>
+                        <td><strong>St. Louis Rams</strong></td>
+                        <td><span class="spread-box" style="color:red">-14.0</span></td>
+                        <td>-800</td>
+                        <td>
+                            <label style="font-size:9px;">Spread</label>
+                            <input type="checkbox" value="Rams -14.0" data-odds="-110">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>New England Patriots</td>
+                        <td><span class="spread-box" style="color:green">+14.0</span></td>
+                        <td>+550</td>
+                        <td>
+                            <label style="font-size:9px;">Spread</label>
+                            <input type="checkbox" value="Patriots +14.0" data-odds="-110">
+                        </td>
+                    </tr>
+                    <tr style="background: #f0f8ff;">
+                        <td colspan="3" style="text-align:right; font-weight:bold; color:#0055aa;">Moneyline Special &raquo;</td>
+                        <td>
+                            <label><input type="checkbox" value="Rams ML" data-odds="-800"> Rams (-800)</label>
+                        </td>
+                        <td>
+                            <label><input type="checkbox" value="Patriots ML" data-odds="+550"> Pats (+550)</label>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="category-header">
+                <span>🔮 MADDEN '02 PROP BETS</span>
+            </div>
+
+            <table class="odds-board">
+                <thead>
+                    <tr>
+                        <th>Prop Description</th>
+                        <th>Over / Yes</th>
+                        <th>Under / No</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Kurt Warner Passing Yards</strong></td>
+                        <td>
+                            Over 305.5 (-115) <input type="checkbox" value="Warner Over 305.5" data-odds="-115">
+                        </td>
+                        <td>
+                            Under 305.5 (-115) <input type="checkbox" value="Warner Under 305.5" data-odds="-115">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coin Toss</strong></td>
+                        <td>
+                            Heads (-105) <input type="checkbox" value="Coin Toss: Heads" data-odds="-105">
+                        </td>
+                        <td>
+                            Tails (-105) <input type="checkbox" value="Coin Toss: Tails" data-odds="-105">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align: right; margin-bottom: 30px;">
+                <button onclick="generateSlip()" style="background: #ff9900; border: 1px solid #cc7a00; color: white; padding: 10px 20px; font-weight: bold; border-radius: 5px; cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+                    GENERATE BET SLIP &raquo;
+                </button>
+            </div>
+
+            <h3 style="color: #555; border-bottom: 1px solid #ccc;">📜 Your Transaction History</h3>
+            <div style="background: white; border: 1px solid #ccc; height: 150px; overflow-y: scroll;">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Bet Selection</th>
+                            <th>Odds</th>
+                            <th>Wager</th>
+                            <th>Result</th>
+                            <th>Profit</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <tr><td colspan="6" style="text-align:center; color:#999;">No previous bets found.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="modal-overlay">
+        <div id="ticket-window">
+            <div class="window-title">
+                <span>🖨️ Official Bet Slip</span>
+                <div class="close-btn" onclick="closeModal()">X</div>
+            </div>
+            <div class="ticket-body">
+                <div class="paper-slip" id="slip-content"></div>
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 15px;">
+                    <label>Wager Per Bet ($):</label>
+                    <input type="number" id="wager-input" value="100" style="width: 80px; padding: 3px;" oninput="calcPayout()">
+                </div>
+                <div style="background: #ffffcc; border: 1px solid #d9d9aa; padding: 5px; margin-bottom: 10px; font-size: 10px;">
+                    <strong>Total Risk:</strong> <span id="risk-display" style="color:red;">0</span> MC<br>
+                    <strong>Est. Total Win:</strong> <span id="payout-display" style="font-weight: bold; color: green;">0</span> MC
+                </div>
+                <div class="action-area">
+                    <button onclick="closeModal()" style="padding: 3px 10px;">Cancel</button>
+                    <button onclick="confirmBet()" style="background: linear-gradient(to bottom, #88dd88, #44aa44); border: 1px solid #2d6b2d; color: white; font-weight: bold; padding: 5px 15px; border-radius: 3px; cursor: pointer;">
+                        CONFIRM & SIMULATE
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", renderHistory);
+
+        function americanToDecimal(usOdds) {
+            let odds = parseInt(usOdds);
+            if (odds > 0) return (odds / 100) + 1;
+            else return (100 / Math.abs(odds)) + 1;
+        }
+        
+        function generateSlip() {
+            if (!localStorage.getItem("currentUser")) {
+                alert("ACCESS DENIED: Please Log In via the Homepage or Register to bet.");
+                window.location.href = "register.html";
+                return;
+            }
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const slipContent = document.getElementById('slip-content');
+            if (checkboxes.length === 0) { alert("Please select a wager."); return; }
+
+            slipContent.innerHTML = "";
+            let html = "";
+            checkboxes.forEach(box => {
+                const oddsStr = box.getAttribute("data-odds");
+                html += `<div class="bet-line"><strong>${box.value}</strong><br><span style="font-size:10px; color:#666;">Odds: ${oddsStr}</span></div>`;
+            });
+            slipContent.innerHTML = html;
+            document.getElementById('modal-overlay').style.display = 'block';
+            calcPayout();
+        }
+
+        function closeModal() { document.getElementById('modal-overlay').style.display = 'none'; }
+
+        function calcPayout() {
+            const wagerPerBet = parseFloat(document.getElementById('wager-input').value) || 0;
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            let totalRisk = 0;
+            let totalPotentialWin = 0;
+
+            checkboxes.forEach(box => {
+                totalRisk += wagerPerBet;
+                const odds = box.getAttribute("data-odds");
+                const decimal = americanToDecimal(odds);
+                const profit = (wagerPerBet * decimal) - wagerPerBet;
+                totalPotentialWin += profit;
+            });
+            document.getElementById('risk-display').textContent = totalRisk.toFixed(0);
+            document.getElementById('payout-display').textContent = totalPotentialWin.toFixed(2);
+        }
+
+        function confirmBet() {
+            const wagerPerBet = parseInt(document.getElementById('wager-input').value);
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const totalRisk = wagerPerBet * checkboxes.length;
+            const currentBalance = getUserBalance();
+            
+            if (totalRisk > currentBalance) {
+                alert(`INSUFFICIENT FUNDS.\nRequired: ${totalRisk} MC\nAvailable: ${currentBalance} MC`);
+                return;
+            }
+            updateUserBalance(-totalRisk);
+            closeModal();
+            alert(`Wagers Accepted (${checkboxes.length}).\nSimulating games on server...`);
+            setTimeout(() => { runSimulation(wagerPerBet, checkboxes); }, 1000);
+        }
+
+        function runSimulation(wager, bets) {
+            let totalProfit = 0;
+            let resultsMsg = "--- RESULTS FROM SERVER ---\n";
+            bets.forEach(bet => {
+                const isWin = Math.random() > 0.5;
+                const oddsStr = bet.getAttribute("data-odds");
+                const decimal = americanToDecimal(oddsStr);
+                if (isWin) {
+                    const payout = wager * decimal;
+                    const profit = payout - wager;
+                    totalProfit += payout;
+                    resultsMsg += `✅ WIN: ${bet.value} (+${profit.toFixed(0)})\n`;
+                    logBetHistory(bet.value, oddsStr, wager, profit.toFixed(0), "WIN");
+                } else {
+                    resultsMsg += `❌ LOSS: ${bet.value} (-${wager})\n`;
+                    logBetHistory(bet.value, oddsStr, wager, 0, "LOSS");
+                }
+                bet.checked = false;
+            });
+            if (totalProfit > 0) updateUserBalance(Math.floor(totalProfit));
+            renderHistory();
+            alert(resultsMsg);
+        }
+
+        function renderHistory() {
+            const list = getBetHistory();
+            const tbody = document.getElementById("history-body");
+            if (list.length === 0) return;
+            tbody.innerHTML = "";
+            list.forEach(item => {
+                const rowClass = item.result === "WIN" ? "win-row" : "loss-row";
+                const profitDisplay = item.result === "WIN" ? `+${item.profit}` : `-${item.wager}`;
+                tbody.innerHTML += `<tr class="${rowClass}"><td>${item.date}</td><td>${item.bet}</td><td>${item.odds}</td><td>${item.wager}</td><td><strong>${item.result}</strong></td><td>${profitDisplay}</td></tr>`;
+            });
+        }
+    </script>
+</body>
+</html>

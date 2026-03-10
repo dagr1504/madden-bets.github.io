@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Madden Bets | Corporate Info</title>
+   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏈</text></svg>">
+
+    <style>
+        /* --- INCLUDE SAME CSS AS INDEX.HTML --- */
+        :root { --glass-border: 1px solid rgba(255, 255, 255, 0.6); --aero-grad: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,0.2) 100%); --xp-blue: #2c76dd; }
+        body { margin: 0; background: url('https://i.redd.it/over-50-frutiger-aero-wallpapers-2008ify-your-pc-v0-ja2v6kc2nz9b1.jpg?width=1920&format=pjpg&auto=webp&s=09407129bb0b6df40651cc3b79d7fea29c60c869') no-repeat center center fixed; background-size: cover; font-family: 'Verdana', sans-serif; font-size: 11px; color: #333; }
+        #wrapper { width: 960px; margin: 20px auto; background: rgba(255, 255, 255, 0.9); border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); overflow: hidden; min-height: 600px; }
+        header { height: 120px; background: linear-gradient(to bottom, #f0f9ff 0%, #cbebff 47%, #a1dbff 100%); position: relative; border-bottom: 1px solid #8bb0cc; }
+        .logo-area { position: absolute; top: 20px; left: 20px; }
+        h1 { margin: 0; font-family: 'Trebuchet MS', sans-serif; font-size: 32px; color: #0055aa; text-shadow: 2px 2px 2px rgba(255,255,255,0.8); }
+        #nav-bar { position: absolute; bottom: 0; right: 20px; display: flex; gap: 5px; }
+        .nav-tab { display: block; padding: 8px 25px; background: linear-gradient(to bottom, #fff 0%, #e6e6e6 100%); border-radius: 8px 8px 0 0; border: 1px solid #aaa; border-bottom: none; text-decoration: none; color: #555; font-weight: bold; }
+        .nav-tab:hover { background: linear-gradient(to bottom, #d4f4ff 0%, #a3e4ff 100%); color: #0055aa; }
+        .nav-tab.active { background: #fff; padding-bottom: 9px; color: #000; margin-bottom: -1px; z-index: 10; }
+        .content-pad { padding: 40px; }
+
+        /* PAGE SPECIFIC: ABOUT GRID */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .mission-box { background: #fff; border: 1px solid #ddd; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border-radius: 5px; }
+        .tech-spec { background: #333; color: #0f0; font-family: 'Courier New', monospace; padding: 15px; border-radius: 5px; border: 2px solid #555; }
+    </style>
+   <script src="js/auth.js"></script>
+   <script src="js/ticker.js"></script>
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <div class="logo-area">
+                <h1>Madden Bets</h1>
+                <span style="color: #6688aa; font-style: italic;">Innovating the Game Since 2001</span>
+            </div>
+            <div id="nav-bar">
+                <a href="index.html" class="nav-tab">Home</a>
+                <a href="bets.html" class="nav-tab">Bets</a>
+                <a href="news.html" class="nav-tab">News</a>
+                <a href="about.html" class="nav-tab active">About</a> <!-- ACTIVE -->
+                <a href="contact.html" class="nav-tab">Contact</a>
+            </div>
+        </header>
+
+        <div class="content-pad">
+            <h2 style="border-bottom: 2px solid #0078d7; padding-bottom: 10px; color: #004488;">About Our Platform</h2>
+            
+            <div class="about-grid">
+                <div class="mission-box">
+                    <h3 style="margin-top: 0;">The Mission</h3>
+                    <p>
+                        Founded in a basement in Stevenson Ranch, CA, Madden Bets aims to revolutionize sports forecasting using the advanced 128-bit processing power of the Nintendo GameCube.
+                    </p>
+                    <p>
+                        We believe that <strong>Daunte Culpepper's</strong> virtual avatar holds the key to predicting real-world outcomes. Our algorithm simulates every Sunday matchup 10,000 times on 'All-Madden' difficulty to bring you the sharpest lines in the industry.
+                    </p>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Nintendo_GameCube_Indigo_Model.png/1200px-Nintendo_GameCube_Indigo_Model.png" width="150" style="display:block; margin: 10px auto;">
+                </div>
+
+                <div>
+                    <h3 style="color: #004488;">Our Technology Stack</h3>
+                    <div class="tech-spec">
+                        > SERVER_STATUS: ONLINE<br>
+                        > CLUSTER: 4x Linked GameCubes<br>
+                        > CONNECTION: 56k V.90 Modem<br>
+                        > STORAGE: 59 Block Memory Card (Grey)<br>
+                        > OS: Windows XP Professional SP1<br>
+                        > BROWSER SUPPORT: IE 6.0, Netscape 7
+                    </div>
+                    
+                    <br>
+                    <div class="mission-box" style="background: #eef; border-color: #bbc;">
+                        <strong>CEO Message:</strong><br>
+                        "With the launch of the Xbox and GameCube, we are entering a golden age of polygon counts. Join us." 
+                        <br><em>- Webmaster1999</em>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

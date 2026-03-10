@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Madden Bets | Contact Us</title>
+    <script src="js/auth.js"></script>
+    <script src="js/ticker.js"></script>
+    <style>
+        /* --- INCLUDE SAME CSS AS INDEX.HTML --- */
+        :root { --glass-border: 1px solid rgba(255, 255, 255, 0.6); --aero-grad: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,0.2) 100%); --xp-blue: #2c76dd; }
+        body { margin: 0; background: url('https://i.redd.it/over-50-frutiger-aero-wallpapers-2008ify-your-pc-v0-ja2v6kc2nz9b1.jpg?width=1920&format=pjpg&auto=webp&s=09407129bb0b6df40651cc3b79d7fea29c60c869') no-repeat center center fixed; background-size: cover; font-family: 'Verdana', sans-serif; font-size: 11px; color: #333; }
+        #wrapper { width: 960px; margin: 20px auto; background: rgba(255, 255, 255, 0.9); border-radius: 8px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); overflow: hidden; min-height: 600px; }
+        header { height: 120px; background: linear-gradient(to bottom, #f0f9ff 0%, #cbebff 47%, #a1dbff 100%); position: relative; border-bottom: 1px solid #8bb0cc; }
+        .logo-area { position: absolute; top: 20px; left: 20px; }
+        h1 { margin: 0; font-family: 'Trebuchet MS', sans-serif; font-size: 32px; color: #0055aa; text-shadow: 2px 2px 2px rgba(255,255,255,0.8); }
+        #nav-bar { position: absolute; bottom: 0; right: 20px; display: flex; gap: 5px; }
+        .nav-tab { display: block; padding: 8px 25px; background: linear-gradient(to bottom, #fff 0%, #e6e6e6 100%); border-radius: 8px 8px 0 0; border: 1px solid #aaa; border-bottom: none; text-decoration: none; color: #555; font-weight: bold; }
+        .nav-tab:hover { background: linear-gradient(to bottom, #d4f4ff 0%, #a3e4ff 100%); color: #0055aa; }
+        .nav-tab.active { background: #fff; padding-bottom: 9px; color: #000; margin-bottom: -1px; z-index: 10; }
+        .content-pad { padding: 40px; }
+
+        /* PAGE SPECIFIC: CONTACT FORM */
+        .contact-form table { width: 100%; }
+        .contact-form td { padding: 5px; vertical-align: top; }
+        .form-label { text-align: right; font-weight: bold; color: #555; width: 120px; padding-right: 10px; }
+        input[type="text"], textarea, select { width: 300px; border: 1px solid #7f9db9; padding: 3px; font-family: Verdana; font-size: 11px; }
+        
+        .im-box { background: #e8f4f8; border: 1px solid #add8e6; padding: 15px; width: 250px; border-radius: 5px; margin-left: 30px; }
+        .im-row { margin-bottom: 8px; display: flex; align-items: center; gap: 5px; }
+
+        /* SEND BUTTON STYLE */
+        .btn-send {
+            background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiM0NWc5NDUiLz48L3N2Zz4=');
+            background: linear-gradient(to bottom, #88dd88 0%, #44aa44 100%);
+            border: 1px solid #2d6b2d;
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 4px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .btn-send:hover { filter: brightness(1.1); }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <div class="logo-area">
+                <h1>Madden Bets</h1>
+                <span style="color: #6688aa; font-style: italic;">24/7 Customer Support</span>
+            </div>
+            <div id="nav-bar">
+                <a href="index.html" class="nav-tab">Home</a>
+                <a href="bets.html" class="nav-tab">Bets</a>
+                <a href="news.html" class="nav-tab">News</a>
+                <a href="leaderboard.html" class="nav-tab">Rankings</a>
+                <a href="about.html" class="nav-tab">About</a>
+                <a href="contact.html" class="nav-tab active">Contact</a>
+            </div>
+        </header>
+
+        <div class="content-pad">
+            
+            <div style="display: flex;">
+                <!-- FORM -->
+                <div style="flex-grow: 1;">
+                    <h3 style="color: #004488; border-bottom: 1px dotted #999;">Email Support Form</h3>
+                    
+                    <!-- ADDED ID AND ONSUBMIT -->
+                    <form class="contact-form" id="mailForm" onsubmit="handleMailto(event)">
+                        <table>
+                            <tr>
+                                <td class="form-label">Your Name:</td>
+                                <td><input type="text" id="c_name" required></td>
+                            </tr>
+                            <tr>
+                                <td class="form-label">Email Address:</td>
+                                <td><input type="text" id="c_email" required></td>
+                            </tr>
+                            <tr>
+                                <td class="form-label">Subject:</td>
+                                <td>
+                                    <select id="c_subject">
+                                        <option>General Inquiry</option>
+                                        <option>Report Broken Link</option>
+                                        <option>Betting Dispute</option>
+                                        <option>Affiliate Program</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="form-label">Message:</td>
+                                <td><textarea id="c_message" rows="6" required></textarea></td>
+                            </tr>
+                            <tr>
+                                <td></td>
+                                <td>
+                                    <button type="submit" class="btn-send">Send Message &raquo;</button>
+                                    <button type="reset" style="background: #ddd; border: 1px solid #999; padding: 4px 10px; font-size:11px; border-radius:15px; cursor:pointer;">Reset</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </form>
+                </div>
+
+                <!-- IM SIDEBAR -->
+                <div class="im-box">
+                    <strong>Live Support (Instant Messenger)</strong>
+                    <hr style="border: 0; border-bottom: 1px solid #add8e6;">
+                    
+                    <div class="im-row">
+                        <span style="background: gold; width: 10px; height: 10px; border-radius: 50%; display:inline-block;"></span>
+                        <strong>AIM:</strong> MaddenBets_Admin
+                    </div>
+                    <div class="im-row">
+                        <span style="background: green; width: 10px; height: 10px; border-radius: 5px; display:inline-block;"></span>
+                        <strong>ICQ:</strong> 145-223-889
+                    </div>
+                    <div class="im-row">
+                        <span style="background: #ccc; width: 10px; height: 10px; border-radius: 50%; display:inline-block;"></span>
+                        <strong>MSN:</strong> support@maddenbets.net
+                    </div>
+                    <br>
+                    <div style="font-size: 9px; color: #666;">
+                        *Online Hours: 9am - 5pm PST (Monday-Friday)
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function handleMailto(e) {
+            e.preventDefault(); // Stop page reload
+
+            // 1. Get Values
+            const name = document.getElementById("c_name").value;
+            const email = document.getElementById("c_email").value;
+            const subject = document.getElementById("c_subject").value;
+            const message = document.getElementById("c_message").value;
+
+            // 2. Construct Mail Body
+            const finalSubject = `[MaddenBets Support] ${subject} - ${name}`;
+            const finalBody = `User: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\n-------------------------\nSent via Madden Bets Web Form`;
+
+            // 3. Encode for URL
+            const mailtoLink = `mailto:99083754@my.hartdistrict.org?subject=${encodeURIComponent(finalSubject)}&body=${encodeURIComponent(finalBody)}`;
+
+            // 4. Visual Feedback & Action
+            if(confirm("Ready to launch default email client?\n(Outlook / Thunderbird / Mail)")) {
+                window.location.href = mailtoLink;
+                
+                // Optional: Clear form after sending
+                document.getElementById("mailForm").reset();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Madden Bets | Locator App</title>
+   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏈</text></svg>">
+
+    <script src="js/auth.js"></script> <!-- CONNECTS AUTH SYSTEM -->
+    <style>
+        /* Same Frutiger Core Styles */
+        :root { --glass-border: 1px solid rgba(255, 255, 255, 0.6); }
+        body { margin: 0; background: url('https://i.redd.it/over-50-frutiger-aero-wallpapers-2008ify-your-pc-v0-ja2v6kc2nz9b1.jpg?width=1920&format=pjpg&auto=webp&s=09407129bb0b6df40651cc3b79d7fea29c60c869') fixed; background-size: cover; font-family: 'Verdana', sans-serif; }
+        #wrapper { width: 960px; margin: 20px auto; background: rgba(255,255,255,0.9); border-radius: 8px; height: 700px; position: relative; }
+        header { height: 120px; background: linear-gradient(to bottom, #f0f9ff 0%, #cbebff 100%); border-bottom: 1px solid #8bb0cc; }
+        .logo-area { position: absolute; top: 20px; left: 20px; }
+        
+        /* APP INTERFACE */
+        .app-window { padding: 20px; height: 500px; display: flex; flex-direction: column; }
+        .status-bar { background: #333; color: #0f0; padding: 10px; font-family: monospace; border-radius: 5px 5px 0 0; }
+        #map-frame { width: 100%; height: 100%; border: 2px solid #555; background: #eee; }
+        
+        .btn-scan {
+            background: linear-gradient(to bottom, #ff6600, #cc5200);
+            color: white; border: 1px solid #fff; padding: 10px 20px; 
+            font-weight: bold; cursor: pointer; box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+            border-radius: 30px; margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="wrapper">
+        <header>
+            <div class="logo-area">
+                <h1 style="margin:0; color: #0055aa; font-family: Trebuchet MS;">Madden Locator v1.0</h1>
+                <a href="index.html" style="font-size:10px; color:#666;">&laquo; Return to Dashboard</a>
+            </div>
+        </header>
+
+        <div class="app-window">
+            <div style="text-align: center; padding: 10px;">
+                <button class="btn-scan" onclick="startGPS()">📡 ACTIVATE GPS SATELLITE LINK</button>
+            </div>
+
+            <div class="status-bar" id="status-text">Waiting for signal...</div>
+            
+            <iframe id="map-frame" src="" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+        </div>
+    </div>
+
+    <script>
+        function startGPS() {
+            const status = document.getElementById("status-text");
+            status.innerHTML = "Triangulating position via tower nodes...";
+            
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    
+                    status.innerHTML = `>> ACQUIRED: ${lat.toFixed(4)}, ${lon.toFixed(4)} <br>>> TARGET: Stevenson Ranch HQ`;
+                    
+                    // Generates a Direction Map: Start (User) -> End (HQ)
+                    // Uses the legacy Google Maps output=embed format
+                    const target = "26122+Shadow+Rock+Ln,+Stevenson+Ranch,+CA";
+                    const mapUrl = `https://maps.google.com/maps?saddr=${lat},${lon}&daddr=${target}&output=embed`;
+                    
+                    document.getElementById("map-frame").src = mapUrl;
+                }, function(error) {
+                    status.innerHTML = "ERROR: GPS Signal Lost. Using default view.";
+                });
+            } else {
+                status.innerHTML = "ERROR: Hardware not supported.";
+            }
+        }
+    </script>
+</body>
+</html>
