@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Madden Bets | SysAdmin Panel</title>
+    <script src="auth.js"></script>
+    <style>
+        :root { --glass-border: 1px solid rgba(255, 255, 255, 0.6); }
+        body { 
+            margin: 0; 
+            background: #3a6ea5; /* Server Blue */
+            background: linear-gradient(135deg, #3a6ea5 0%, #004e92 100%);
+            font-family: 'Tahoma', 'Verdana', sans-serif; 
+            font-size: 11px; 
+            color: #333; 
+        }
+        #wrapper { 
+            width: 900px; 
+            margin: 40px auto; 
+            background: #f0f0f0; 
+            border: 2px solid #fff; 
+            border-radius: 4px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5); 
+            overflow: hidden; 
+        }
+        
+        /* --- SERVER HEADER --- */
+        .admin-header { 
+            background: linear-gradient(to bottom, #e0e0e0 0%, #cfcfcf 100%);
+            padding: 10px 15px; 
+            border-bottom: 1px solid #999; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
+        .header-title { font-weight: bold; color: #444; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+        
+        /* --- DASHBOARD GRID --- */
+        .dashboard { display: flex; height: 600px; }
+        .sidebar { width: 180px; background: #fff; border-right: 1px solid #ccc; padding: 10px; }
+        .main-view { flex-grow: 1; padding: 20px; background: #fff; overflow-y: auto; }
+
+        .menu-item { 
+            display: block; padding: 8px; color: #333; text-decoration: none; 
+            border: 1px solid transparent; margin-bottom: 2px; 
+        }
+        .menu-item:hover { background: #eef; border: 1px solid #ccc; }
+        .menu-item.active { background: #336699; color: white; border: 1px solid #003366; }
+
+        /* --- USER TABLE --- */
+        .data-table { width: 100%; border-collapse: collapse; margin-top: 10px; border: 1px solid #999; }
+        .data-table th { 
+            background: linear-gradient(to bottom, #eee 0%, #ddd 100%); 
+            padding: 6px; text-align: left; border-bottom: 1px solid #999; border-right: 1px solid #ccc; 
+        }
+        .data-table td { padding: 5px; border-bottom: 1px solid #eee; border-right: 1px solid #eee; }
+        .data-table tr:hover { background: #ffffcc !important; }
+
+        /* --- ALERTS --- */
+        .flag-suspicious { background-color: #ffe6e6; color: #d00; font-weight: bold; }
+        .btn-action {
+            border: 1px solid #999; background: #eee; cursor: pointer; font-size: 9px; padding: 2px 5px;
+        }
+        .btn-action:hover { background: #ddd; }
+        .btn-danger { color: red; border-color: #ffcccc; background: #fff0f0; }
+
+        /* --- EDIT MODAL --- */
+        #edit-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 5000;
+        }
+        .edit-box {
+            width: 300px; margin: 150px auto; background: #ece9d8; border: 2px solid #0055ea;
+            padding: 3px; box-shadow: 0 10px 25px #000;
+        }
+        .edit-inner { border: 1px solid #aca899; padding: 15px; }
+    </style>
+</head>
+<body>
+
+    <div id="wrapper">
+        <div class="admin-header">
+            <div class="header-title">
+                <img src="https://www.iconarchive.com/download/i50324/hopstarter/sleek-xp-software/Windows-Turn-Off.ico" width="16">
+                Madden Bets | Server Administration
+            </div>
+            <a href="index.html" style="color: #444; font-size: 10px;">[ Exit to Site ]</a>
+        </div>
+
+        <div class="dashboard">
+            <div class="sidebar">
+                <div style="font-weight: bold; margin-bottom: 10px; color: #666;">MANAGEMENT</div>
+                <a href="#" class="menu-item active">User Database</a>
+                <a href="#" class="menu-item">Transaction Logs</a>
+                <a href="#" class="menu-item">Site Settings</a>
+                <br>
+                <div style="border: 1px solid #ccc; padding: 5px; background: #ffffdd; font-size: 9px;">
+                    <strong>Server Status:</strong><br>
+                    CPU: 12%<br>
+                    MEM: 64MB<br>
+                    Users: <span id="user-count">0</span>
+                </div>
+            </div>
+
+            <div class="main-view">
+                <h2 style="margin-top: 0; color: #003366; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+                    User Accounts Registry
+                </h2>
+                <p style="color: #666;">
+                    Monitor user balances. Accounts with > 5,000 MC are flagged as <span style="background:#ffe6e6; padding:0 2px; color:#d00;">Suspicious</span>.
+                </p>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Joined</th>
+                            <th>Balance (MC)</th>
+                            <th>Status</th>
+                            <th>Controls</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table-body">
+                        <!-- JS Will Populate This -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL FOR EDITING -->
+    <div id="edit-overlay">
+        <div class="edit-box">
+            <div class="header-title" style="background: #0055ea; color: white; padding: 5px; margin-bottom: 5px;">
+                Modify User Attributes
+            </div>
+            <div class="edit-inner">
+                <h3 id="modal-username" style="margin-top:0;">User: ???</h3>
+                
+                <label>Override Token Balance:</label><br>
+                <input type="number" id="new-balance" style="width: 100%; margin-bottom: 10px;">
+                
+                <button onclick="saveChanges()" class="btn-action" style="font-weight: bold; padding: 5px 10px;">💾 Save to DB</button>
+                <button onclick="closeEdit()" class="btn-action" style="float:right;">Cancel</button>
+                
+                <hr>
+                <button onclick="banUser()" class="btn-action btn-danger" style="width: 100%;">🚫 PERMANENT BAN (Delete)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- ADMIN LOGIC ---
+
+        // 1. Security Check
+        const current = localStorage.getItem("currentUser");
+        if (current !== "Admin") {
+            document.body.innerHTML = "<h1 style='color:white; text-align:center; margin-top:100px;'>ACCESS DENIED<br>IP ADDRESS LOGGED.</h1>";
+            throw new Error("Unauthorized");
+        }
+
+        let selectedUser = null;
+
+        // 2. Load Data
+        function loadTable() {
+            const db = JSON.parse(localStorage.getItem("maddenUsers")) || {};
+            const tbody = document.getElementById("user-table-body");
+            tbody.innerHTML = "";
+            
+            let count = 0;
+
+            for (let user in db) {
+                count++;
+                const data = db[user];
+                const balance = data.tokens;
+                
+                // Detect Suspicious Wealth (> 5000)
+                const isSuspicious = balance > 5000;
+                const rowClass = isSuspicious ? 'flag-suspicious' : '';
+                const status = isSuspicious ? '⚠️ HIGH ROLLER' : 'Active';
+
+                const row = `
+                    <tr class="${rowClass}">
+                        <td><strong>${user}</strong></td>
+                        <td>${data.joined}</td>
+                        <td>${balance.toLocaleString()}</td>
+                        <td>${status}</td>
+                        <td>
+                            <button class="btn-action" onclick="openEdit('${user}', ${balance})">EDIT</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            }
+            document.getElementById("user-count").innerText = count;
+        }
+
+        // 3. Modal Functions
+        function openEdit(username, balance) {
+            selectedUser = username;
+            document.getElementById("modal-username").innerText = "User: " + username;
+            document.getElementById("new-balance").value = balance;
+            document.getElementById("edit-overlay").style.display = "block";
+        }
+
+        function closeEdit() {
+            document.getElementById("edit-overlay").style.display = "none";
+            selectedUser = null;
+        }
+
+        // 4. Database Operations
+        function saveChanges() {
+            if(!selectedUser) return;
+            
+            const newBal = parseInt(document.getElementById("new-balance").value);
+            const db = JSON.parse(localStorage.getItem("maddenUsers"));
+            
+            if(db[selectedUser]) {
+                db[selectedUser].tokens = newBal;
+                localStorage.setItem("maddenUsers", JSON.stringify(db));
+                
+                alert(`Updated ${selectedUser} to ${newBal} MC.`);
+                closeEdit();
+                loadTable();
+            }
+        }
+
+        function banUser() {
+            if(!selectedUser) return;
+            if(!confirm(`Are you sure you want to DELETE user: ${selectedUser}?\nThis cannot be undone.`)) return;
+
+            const db = JSON.parse(localStorage.getItem("maddenUsers"));
+            delete db[selectedUser];
+            localStorage.setItem("maddenUsers", JSON.stringify(db));
+            
+            alert("User deleted from database.");
+            closeEdit();
+            loadTable();
+        }
+
+        // Init
+        loadTable();
+    </script>
+</body>
+</html>

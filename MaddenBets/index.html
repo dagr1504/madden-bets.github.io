@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Madden Bets | The Future of Gaming (BETA)</title>
+    <script src="js/auth.js"></script>
+    <script src="js/ticker.js"></script>
+    <style>
+        /* --- FRUTIGER AERO STYLES --- */
+        :root {
+            --glass-border: 1px solid rgba(255, 255, 255, 0.6);
+            --aero-grad: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 51%, rgba(255,255,255,0.2) 100%);
+        }
+        body {
+            margin: 0;
+            background: url('https://i.redd.it/over-50-frutiger-aero-wallpapers-2008ify-your-pc-v0-ja2v6kc2nz9b1.jpg?width=1920&format=pjpg&auto=webp&s=09407129bb0b6df40651cc3b79d7fea29c60c869') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Verdana', 'Trebuchet MS', sans-serif;
+            font-size: 11px;
+            color: #333;
+        }
+        #wrapper {
+            width: 960px; margin: 20px auto;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid #fff; border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            overflow: hidden; backdrop-filter: blur(5px);
+        }
+        header {
+            height: 120px;
+            background: linear-gradient(to bottom, #f0f9ff 0%, #cbebff 47%, #a1dbff 100%);
+            position: relative; border-bottom: 1px solid #8bb0cc;
+        }
+        .logo-area { position: absolute; top: 20px; left: 20px; }
+        h1 { margin: 0; font-family: 'Trebuchet MS', sans-serif; font-size: 32px; color: #0055aa; text-shadow: 2px 2px 2px rgba(255,255,255,0.8); letter-spacing: -1px; }
+        .beta-badge { font-size: 10px; color: #fff; background: #ff9900; padding: 2px 5px; border-radius: 4px; vertical-align: middle; border: 1px solid #cc7a00; }
+
+        /* NAV */
+        #nav-bar { position: absolute; bottom: 0; right: 20px; display: flex; gap: 5px; }
+        .nav-tab {
+            display: block; padding: 8px 25px;
+            background: linear-gradient(to bottom, #fff 0%, #e6e6e6 100%);
+            border-radius: 8px 8px 0 0; border: 1px solid #aaa; border-bottom: none;
+            text-decoration: none; color: #555; font-weight: bold; transition: all 0.2s;
+        }
+        .nav-tab:hover { background: linear-gradient(to bottom, #d4f4ff 0%, #a3e4ff 100%); color: #0055aa; }
+        .nav-tab.active { background: #fff; padding-bottom: 9px; color: #000; margin-bottom: -1px; z-index: 10; }
+
+        /* CONTENT */
+        #main-body { display: flex; padding: 20px; gap: 20px; background: linear-gradient(to bottom, #fff 0%, #f4f4f4 100%); }
+        .sidebar { width: 220px; flex-shrink: 0; }
+        .content { flex-grow: 1; }
+
+        /* WIDGETS */
+        .widget { background: #fcfcfc; border: 1px solid #d9d9d9; border-radius: 5px; margin-bottom: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.03); }
+        .widget-header { background: linear-gradient(to bottom, #e3f7ff 0%, #bce0ee 100%); padding: 8px 10px; border-bottom: 1px solid #a7c5d6; border-radius: 5px 5px 0 0; color: #336699; font-weight: bold; text-shadow: 0 1px 0 #fff; font-size: 12px; }
+        .widget-body { padding: 10px; }
+
+        /* INPUTS */
+        input[type="text"], input[type="password"] { width: 90%; padding: 4px; border: 1px solid #7f9db9; margin-bottom: 5px; font-family: verdana; font-size: 10px; }
+        .btn-glass {
+            background: linear-gradient(to bottom, #88dd88 0%, #55bb55 50%, #44aa44 51%, #339933 100%);
+            border: 1px solid #2d6b2d; color: #fff; font-weight: bold; font-size: 11px; padding: 4px 12px; border-radius: 15px; cursor: pointer; text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+        }
+        .btn-glass:hover { filter: brightness(1.1); }
+
+        /* TABLES & HERO */
+        .hero-highlight { background: #e6f2ff; border: 1px solid #b3d9ff; padding: 15px; display: flex; gap: 15px; margin-bottom: 20px; border-radius: 5px; position: relative; }
+        .hero-highlight::after { content: ""; position: absolute; bottom: -20px; left: 0; width: 100%; height: 20px; background: linear-gradient(to bottom, rgba(230,242,255,0.5), transparent); transform: scaleY(-1); opacity: 0.3; }
+        
+        .glossy-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        .glossy-table th { background: linear-gradient(to bottom, #fff 0%, #eee 100%); padding: 6px; border: 1px solid #ccc; text-align: left; color: #555; }
+        .glossy-table td { padding: 6px; border: 1px solid #e0e0e0; background: #fff; }
+        .glossy-table tr:nth-child(even) td { background: #f9f9f9; }
+
+        footer { text-align: center; padding: 20px; color: #666; border-top: 1px solid #ccc; background: #f0f0f0; font-size: 10px; }
+    </style>
+</head>
+<body>
+
+    <div id="wrapper">
+        <header>
+            <div class="logo-area">
+                <h1>Madden Bets <span class="beta-badge">BETA 2.0</span></h1>
+                <span style="color: #6688aa; font-style: italic;">Your Source for Madden 2002 Wagering</span>
+            </div>
+            <div id="nav-bar">
+                <a href="index.html" class="nav-tab active">Home</a>
+                <a href="bets.html" class="nav-tab">Bets</a>
+                <a href="news.html" class="nav-tab">News</a>
+                <a href="leaderboard.html" class="nav-tab">Rankings</a>
+                <a href="about.html" class="nav-tab">About</a>
+                <a href="contact.html" class="nav-tab">Contact</a>
+            </div>
+        </header>
+
+        <div id="main-body">
+            <!-- LEFT SIDEBAR -->
+            <div class="sidebar">
+                
+                <!-- LOGIN WIDGET (UPDATED) -->
+                <div class="widget">
+                    <div class="widget-header">Member Login</div>
+                    <div class="widget-body">
+                        <form onsubmit="event.preventDefault(); handleSidebarLogin();">
+                            Username:<br>
+                            <input type="text" id="sidebar-user"><br>
+                            Password:<br>
+                            <input type="password" id="sidebar-pass"><br>
+                            <div style="margin-top:5px; text-align: right;">
+                                <button type="submit" class="btn-glass">Login &raquo;</button>
+                            </div>
+                        </form>
+                        <div style="font-size:10px; margin-top:8px; border-top:1px dotted #ccc; padding-top:5px;">
+                            Not a member? <a href="register.html" style="color:#0078d7; font-weight:bold;">Sign Up Here!</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POLL WIDGET -->
+                <div class="widget">
+                    <div class="widget-header">Quick Poll</div>
+                    <div class="widget-body">
+                        <strong>Who wins the '02 Super Bowl?</strong><br>
+                        <input type="radio" name="poll"> Rams (Kurt Warner)<br>
+                        <input type="radio" name="poll"> Patriots (Tom Brady)<br>
+                        <input type="radio" name="poll"> Steelers (Kordell)<br>
+                        <br>
+                        <button class="btn-glass" style="font-size:9px;">Vote Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAIN CONTENT -->
+            <div class="content">
+                
+                <div class="hero-highlight">
+                    <img src="https://external-preview.redd.it/YDrrqcN3kM5GUeXwHSaKu3Ald9nluafJ9ECSw7w1ZcU.jpg?auto=webp&s=7cc2a791846a82e1c9dbd93b602c18cab822e6bd" width="100" height="120" style="border: 1px solid #999; padding: 2px; background: #fff; transform: rotate(-2deg);">
+                    <div>
+                        <h2 style="margin-top:0; color: #0055aa; border-bottom: 1px dotted #aaa; padding-bottom: 5px;">Season 2002 Kickoff Special</h2>
+                        <p>
+                            Welcome to the <strong>Madden Bets</strong> exchange. Place your wagers using our proprietary 
+                            <em>Daunte Culpepper Engine&trade;</em>. 
+                            <br><br>
+                            <strong>Create an account today to receive 500 FREE Madden Coins!</strong>
+                        </p>
+                        <a href="news.html" style="color: #2c76dd; font-weight: bold; text-decoration: none;">Read Full Story &raquo;</a>
+                    </div>
+                </div>
+
+                <h3 style="color: #444; border-bottom: 3px solid #85c1e9; display: inline-block; margin-bottom: 5px;">Live Odds (Week 17)</h3>
+                <table class="glossy-table">
+                    <thead>
+                        <tr>
+                            <th>Matchup</th>
+                            <th>Spread</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>St. Louis</strong> vs New England</td>
+                            <td style="color: #d00;">-14.0</td>
+                            <td>53.5</td>
+                            <td><button onclick="window.location.href='bets.html'" class="btn-glass" style="padding: 2px 8px; font-size: 9px;">BET</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Minnesota</strong> vs Green Bay</td>
+                            <td style="color: #d00;">+3.5</td>
+                            <td>48.0</td>
+                            <td><button onclick="window.location.href='bets.html'" class="btn-glass" style="padding: 2px 8px; font-size: 9px;">BET</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Oakland</strong> vs NY Jets</td>
+                            <td style="color: #d00;">-6.0</td>
+                            <td>44.0</td>
+                            <td><button onclick="window.location.href='bets.html'" class="btn-glass" style="padding: 2px 8px; font-size: 9px;">BET</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <br>
+                <div style="background: #ffffcc; border: 1px solid #e6db55; color: #555; padding: 10px; font-size: 10px;">
+                    <strong style="color: #cc0000;">NOTICE:</strong> Server maintenance scheduled for Tuesday at 3:00 AM EST.
+                </div>
+
+            </div>
+        </div>
+
+        <footer>
+            <p>
+                &copy; 2002 Madden Bets. All Rights Reserved. | <a href="#">Privacy</a> | <a href="#">Terms</a>
+                <br><br>
+                <span style="border: 1px solid #ccc; padding: 1px 3px; font-size: 9px; background: #fff;">XHTML 1.0</span>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // --- LOGIN LOGIC FOR SIDEBAR ---
+        function handleSidebarLogin() {
+            const user = document.getElementById('sidebar-user').value;
+            const pass = document.getElementById('sidebar-pass').value;
+            
+            if (!user) {
+                alert("Please enter a username.");
+                return;
+            }
+
+            // Use the function from auth.js to check DB
+            const success = attemptLogin(user, pass);
+            
+            if (success) {
+                alert(`Welcome back, ${user}!`);
+                location.reload(); // Reload to show logged-in state
+            } else {
+                alert("Error: Username not found.\nPlease register first.");
+                window.location.href = "register.html";
+            }
+        }
+
+        // If already logged in, hide login box and show welcome
+        if(localStorage.getItem("currentUser")) {
+            const loginBox = document.querySelector('.widget-body');
+            const user = localStorage.getItem("currentUser");
+            loginBox.innerHTML = `
+                <div style="text-align:center; padding:10px;">
+                    <img src="https://www.iconarchive.com/download/i50334/hopstarter/sleek-xp-software/Yahoo-Messenger.ico" width="32"><br>
+                    <strong>Logged In</strong><br>
+                    <span style="color:#0078d7;">${user}</span>
+                    <br><br>
+                    <button class="btn-glass" onclick="logout()">Log Out</button>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
